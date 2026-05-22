@@ -1,4 +1,5 @@
 from kismet_rest import Devices
+import random as rd
 
 
 class KismetWiFiTracker:
@@ -54,3 +55,9 @@ class KismetWiFiTracker:
 
         except Exception:
             return ["Error connecting to Kismet API"] * 5
+
+    def mock_update_ssids(self):
+        l = []
+        for i in range(0,5):
+            l.append(str(rd.randint(-100, 100)))
+        return l

@@ -15,7 +15,7 @@ kismet_interface = kismet_interface.KismetWiFiTracker(host="http://127.0.0.1:250
 running = True
 while running:
     clock.tick(60)
-    log_screen.render_gif(kismet_interface.update_top_ssids(),["verizon"])
+    log_screen.render_gif(kismet_interface.mock_update_ssids(),["50"])
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
