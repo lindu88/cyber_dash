@@ -44,6 +44,6 @@ class DefaultScreen:
 
         mask.blit(frame_surface, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
 
-        self.surface.fill((0, 0, 0))
+        #self.surface.fill((0, 0, 0))
         self.surface.blit(mask, center)
-        pygame.display.flip()
+        #pygame.display.flip()
