@@ -59,5 +59,5 @@ class KismetWiFiTracker:
     def mock_update_ssids(self):
         l = []
         for i in range(0,5):
-            l.append(str(rd.randint(-100, 100)))
+            l.append(str(rd.randint(-0, 5)))
         return l
