@@ -13,7 +13,7 @@ clock = pygame.time.Clock()
 #main log screen
 log_screen = log_screen.DefaultScreen(s, os.getcwd()+"/assets"+"/cpunk.gif")
 
-radar = plane_radar.radar(s, 480, 1, "no", os.getcwd()+"/assets"+"/sky.gif")
+radar = plane_radar.radar(s, 480, 1, os.getcwd()+"/assets"+"/200w.gif", os.getcwd()+"/assets"+"/sky.gif")
 
 kismet_interface = kismet_interface.KismetWiFiTracker(host="http://127.0.0.1:2501", username="test", password="admin")
 #main loop

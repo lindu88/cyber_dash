@@ -5,9 +5,9 @@ import gif_pygame as gpg
 
 
 class radar:
-    def __init__(self, surface, size, zoom, user_icon, gif_path):
+    def __init__(self, surface, size, zoom, user_icon_path, gif_path):
         self.surface = surface
-        self.user_icon = user_icon
+        self.user_icon = gpg.load(user_icon_path)
         self.size = size
         self.zoom = zoom
         self.gif = gpg.load(gif_path)
@@ -30,6 +30,7 @@ class radar:
         #########################################################################
         frame_surface = pygame.Surface((self.size, self.size), pygame.SRCALPHA)
         self.gif.render(frame_surface, (0,0))
+        self.user_icon.render(frame_surface, (self.size//2,self.size//2))
         mask = pygame.Surface((self.size,self.size), pygame.SRCALPHA)
         pygame.draw.circle(mask, (255, 255, 255, 255), (self.size/2, self.size/2), self.size/2)
         map_r = [[0 for _ in range(self.size)] for _ in range(self.size)]#2d array for map
@@ -61,8 +62,6 @@ class radar:
             print(plane_x, plane_y, plane_x_f, plane_y_f)
 
             map_r[int(plane_x_f)][int(plane_y_f)] = 2
-
-        #print(map_r)
 
         #draw map -- might be backwards
         for x,row in enumerate(map_r):
