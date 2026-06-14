@@ -1,10 +1,10 @@
-import gif_pygame as gif_pg
 import pygame
+from tools import PILGifPlayer
 class DefaultScreen:
     def __init__(self, surface, gif_path):
         self.surface = surface
         self.gif_path = gif_path
-        self.gif = gif_pg.load(gif_path)
+        self.gif_p = PILGifPlayer(gif_path)
         pygame.font.init()
         self.font = pygame.font.SysFont("Arial", 11)
         surface.fill((0, 0, 0))
@@ -22,7 +22,8 @@ class DefaultScreen:
     def render_gif(self, center, wifi_strings, alert_ssids):
         frame_surface = pygame.Surface((240, 240), pygame.SRCALPHA)
 
-        self.gif.render(frame_surface, (0, 0))
+        self.gif_p.update(8)
+        frame_surface.blit(self.gif_p.get_surface(), (0, 0))
 
         start_y = 28
         rect_h = 32
@@ -45,5 +46,6 @@ class DefaultScreen:
         mask.blit(frame_surface, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
 
         #self.surface.fill((0, 0, 0))
+        self.gif_p.update(1)
         self.surface.blit(mask, center)
         #pygame.display.flip()

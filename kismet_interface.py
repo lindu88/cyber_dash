@@ -63,7 +63,7 @@ class KismetWiFiTracker:
         return l
     def mock_adsb(self):
         plane_cords = [(698,132),(678,23),(150,150)]
-        dir_vec = [0.1,-1]
+        dir_vec = [1,1]
         user_loc = (0,0)
 
         return user_loc, dir_vec, plane_cords

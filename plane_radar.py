@@ -1,7 +1,7 @@
 import math
 import numpy as np
 import pygame
-import gif_pygame as gpg
+from tools import PILGifPlayer
 
 
 class radar:
@@ -10,7 +10,7 @@ class radar:
         self.user_icon = user_icon
         self.size = size
         self.zoom = zoom
-        self.gif = gpg.load(gif_path)
+        self.gif_p = PILGifPlayer(gif_path)
 
     def draw_radar(self, center, user_loc, user_dir_vec, plane_cords):
         ################################################################
@@ -29,7 +29,11 @@ class radar:
             return B[0][0] * V[0] + B[0][1] * V[1], B[1][0] * V[0] + B[1][1] * V[1]
         #########################################################################
         frame_surface = pygame.Surface((self.size, self.size), pygame.SRCALPHA)
-        self.gif.render(frame_surface, (0,0))
+
+        self.gif_p.update(8)
+        frame_surface.blit(self.gif_p.get_surface(), (0, 0))
+
+
         mask = pygame.Surface((self.size,self.size), pygame.SRCALPHA)
         pygame.draw.circle(mask, (255, 255, 255, 255), (self.size/2, self.size/2), self.size/2)
         map_r = [[0 for _ in range(self.size)] for _ in range(self.size)]#2d array for map
