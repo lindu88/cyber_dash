@@ -1,0 +1,27 @@
+# Copy to settings.local.toml for private login overrides (gitignored).
+[kismet]
+mode = "mock"                  # "mock" or "live"; no silent mock fallback
+host = "http://127.0.0.1:2501"
+username = "test"
+password = "admin"              # demonstration login, as in the original code
+poll_seconds = 1.0
+timeout_seconds = 3.0
+stale_seconds = 60.0
+
+[features]
+wifi = true
+aircraft = true
+scan_sweep = true
+alert_ssids = ["ABQ_Guest"]      # exact SSID match; visual highlight only
+
+[map]
+file = "assets/maps/albuquerque.json.gz"
+latitude = 35.0844
+longitude = -106.6504
+radius_km = 14.0                # +/- keys change the visible radius
+
+[appearance]
+title = "ONI / SIGNAL WATCH"
+mascot = "assets/oni.png"       # replace with PNG/JPG/GIF; "" disables artwork
+accent = "#ff397e"
+secondary = "#63f9e5"
